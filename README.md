@@ -1,0 +1,24 @@
+# mdnorm
+
+Normalize vendor market-data feeds (Apex, Meridian, Corsica) into the staging
+schema used by the overnight batch.
+
+## Install
+
+```
+pip install .
+```
+
+## Usage
+
+```
+mdnorm batch.json --feed apex --out normalized.json
+```
+
+Reads a vendor batch export, normalizes each row, validates the result, and
+writes staging-schema records.
+
+## Config
+
+User config lives at `~/.config/mdnorm/config.yml` (feed credentials, batch
+defaults). See `mdnorm.config` for the loader.
