@@ -5,9 +5,9 @@ def normalize_record(payload: dict) -> dict:
     """Normalize a single vendor payload row to the staging schema."""
     return {
         "instrument_id": payload["instrument_id"],
-        "side": payload["side"],
-        "quantity": payload["quantity"],
-        "price": payload["price"],
+        "side": payload["side"].upper(),
+        "quantity": float(payload["quantity"]),
+        "price": float(payload["price"]),
         "venue": payload["venue_mic"],
     }
 
