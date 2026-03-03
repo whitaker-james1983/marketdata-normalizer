@@ -1,6 +1,6 @@
 """Post-normalization record checks."""
 
-from mdnorm.schema import BASE_FIELDS
+from mdnorm.schema import required_fields
 
 
 class ValidationError(ValueError):
@@ -9,7 +9,8 @@ class ValidationError(ValueError):
 
 def validate_record(record: dict) -> None:
     """Raise ValidationError on the first problem found."""
-    missing = [f for f in BASE_FIELDS if record.get(f) is None]
+    kind = record.get("instrument_kind", "equity")
+    missing = [f for f in required_fields(kind) if record.get(f) is None]
     if missing:
         raise ValidationError(f"missing required fields: {', '.join(missing)}")
     if record["quantity"] <= 0:
