@@ -11,6 +11,8 @@ requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [{name = "James Whitaker", email = "whitaker.james1983@outlook.com"}]
 
+dependencies = ["pyyaml>=6.0"]
+
 [project.optional-dependencies]
 dev = ["pytest>=8.0"]
 
