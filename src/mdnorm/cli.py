@@ -4,13 +4,14 @@ import argparse
 import json
 
 from mdnorm.normalizer import normalize_batch
+from mdnorm.vendors import KNOWN_FEEDS
 from mdnorm.validation import validate_record
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="mdnorm")
     parser.add_argument("batch", help="path to a vendor batch JSON file")
-    parser.add_argument("--feed", required=True, choices=["apex", "meridian", "corsica"])
+    parser.add_argument("--feed", required=True, choices=KNOWN_FEEDS)
     parser.add_argument("--out", help="write normalized records here (default: stdout)")
     args = parser.parse_args(argv)
 
