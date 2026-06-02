@@ -1,3 +1,3 @@
 """mdnorm: vendor market-data feed normalization."""
 
-__version__ = "2.2.3"
+__version__ = "2.2.4"

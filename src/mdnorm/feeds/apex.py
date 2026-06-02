@@ -16,15 +16,20 @@ class ApexFeed:
         self._api_key = api_key
         self._timeout = timeout
 
-    def fetch_batch(self, batch_id: str) -> list[dict]:
-        req = urllib.request.Request(
-            f"{self.BASE_URL}/batches/{batch_id}",
-            headers={"X-Api-Key": self._api_key},
-        )
+    def fetch_batch(self, batch_id: str, cursor: str | None = None) -> list[dict]:
+        url = f"{self.BASE_URL}/batches/{batch_id}"
+        if cursor:
+            url += f"?cursor={cursor}"
+        req = urllib.request.Request(url, headers={"X-Api-Key": self._api_key})
         for attempt in range(self.MAX_RETRIES):
             try:
                 with urllib.request.urlopen(req, timeout=self._timeout) as resp:
-                    return json.loads(resp.read())["rows"]
+                    body = json.loads(resp.read())
+                    rows = body["rows"]
+                    next_cursor = body.get("next_cursor")
+                    if next_cursor:
+                        rows += self.fetch_batch(batch_id, cursor=next_cursor)
+                    return rows
             except urllib.error.HTTPError as exc:
                 if exc.code < 500 or attempt == self.MAX_RETRIES - 1:
                     raise
