@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.3.0 (2026-06-08)
+
+- FX forward support (`settlement_ccy`, `settlement_date`)
+- Crash diagnostics: `[diag]` log level + crash-report helper
+- Config redaction helper (`mdnorm.config.redact_secrets`)
+
 ## 2.2.4 (2026-06-02)
 
 - Apex: handle pagination header change
