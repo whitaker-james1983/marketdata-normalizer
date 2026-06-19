@@ -22,3 +22,10 @@ writes staging-schema records.
 
 User config lives at `~/.config/mdnorm/config.yml` (feed credentials, batch
 defaults). See `mdnorm.config` for the loader.
+
+## Support
+
+File crash reports as issues. On a batch failure the CLI prints a `[diag]`
+crash-report helper line; follow it so we can match your environment
+(internal support ref SUP-4471). Secrets in the config are auto-redacted on
+upload.
