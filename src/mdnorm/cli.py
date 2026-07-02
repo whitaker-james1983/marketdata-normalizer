@@ -2,10 +2,14 @@
 
 import argparse
 import json
+import logging
 
+from mdnorm.diag import DIAG_LEVEL, crash_hint
 from mdnorm.normalizer import normalize_batch
-from mdnorm.vendors import KNOWN_FEEDS
 from mdnorm.validation import validate_record
+from mdnorm.vendors import KNOWN_FEEDS
+
+log = logging.getLogger("mdnorm")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -15,10 +19,17 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", help="write normalized records here (default: stdout)")
     args = parser.parse_args(argv)
 
+    logging.basicConfig(level=DIAG_LEVEL, format="[%(levelname)s] %(message)s")
+
     with open(args.batch) as fh:
         batch = json.load(fh)["rows"]
 
-    records = normalize_batch(batch, args.feed)
+    try:
+        records = normalize_batch(batch, args.feed)
+    except Exception:
+        log.log(DIAG_LEVEL, crash_hint())
+        raise
+
     for record in records:
         validate_record(record)
 
