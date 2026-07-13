@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.3.1 (2026-07-13)
+
+- Fix settlement-calendar off-by-one for Corsica holidays
+
 ## 2.3.0 (2026-06-08)
 
 - FX forward support (`settlement_ccy`, `settlement_date`)

@@ -18,9 +18,9 @@ def parse_decimal(value) -> float:
     return float(value)
 
 
-def next_business_day(d: date) -> date:
-    """Next weekday (exchange holidays are feed-specific and not handled here)."""
+def next_business_day(d: date, holidays: frozenset[date] = frozenset()) -> date:
+    """Next trading day, skipping weekends and exchange holidays."""
     nd = d + timedelta(days=1)
-    while nd.weekday() >= 5:
+    while nd.weekday() >= 5 or nd in holidays:
         nd += timedelta(days=1)
     return nd
