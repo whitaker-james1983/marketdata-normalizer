@@ -1,5 +1,10 @@
 # mdnorm
 
+> mdnorm was developed internally and moved to GitHub in early August
+> 2026. Commit history is preserved from the internal repo; issues and PRs
+> start fresh here.
+
+
 Normalize vendor market-data feeds (Apex, Meridian, Corsica) into the staging
 schema used by the overnight batch.
 
