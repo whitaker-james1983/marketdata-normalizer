@@ -20,6 +20,11 @@ pip install .
 mdnorm batch.json --feed apex --out normalized.json
 ```
 
+(the `--feed` flag is required; `apex`/`meridian`/`corsica`)
+
+```
+```
+
 Reads a vendor batch export, normalizes each row, validates the result, and
 writes staging-schema records.
 
