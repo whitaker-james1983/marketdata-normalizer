@@ -31,7 +31,7 @@ writes staging-schema records.
 ## Config
 
 User config lives at `~/.config/mdnorm/config.yml` (feed credentials, batch
-defaults). See `mdnorm.config` for the loader. Set `MDNORM_CONFIG` to point elsewhere (useful in cron).
+defaults). See `mdnorm.config` for the loader. Set `MDNORM_CONFIG` (absolute path) to point elsewhere (useful in cron).
 
 ## Support
 
