@@ -1,5 +1,7 @@
 """Batch normalization for vendor payloads."""
 
+from datetime import date
+
 from mdnorm.schema import INSTRUMENT_KINDS
 from mdnorm.vendors import VENDOR_DEFAULTS
 
@@ -19,8 +21,14 @@ def normalize_record(payload: dict, feed: str) -> dict:
         raise ValueError(f"unknown instrument_kind {kind!r}")
     record["instrument_kind"] = kind
     if kind == "fx_forward":
-        record["settlement_ccy"] = payload["settlement_ccy"]
-        record["settlement_date"] = payload["settlement_date"]
+        # apex give-up rows omit settlement fields on FX forwards; fall
+        # back to the vendor defaults, mirroring the venue_mic handling
+        record["settlement_ccy"] = payload.get(
+            "settlement_ccy", VENDOR_DEFAULTS[feed]["currency"]
+        )
+        record["settlement_date"] = payload.get(
+            "settlement_date", date.today().isoformat()
+        )
 
     return record
 
